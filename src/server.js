@@ -24,7 +24,40 @@ app.use(express.urlencoded({ extended: true }));
 app.get('/', (req, res) => {
   res.json({
     mensaje: '🎫 API Sistema de Gestión de Tickets - ESFTEC',
-    version: '1.0.0'
+    version: '1.0.0',
+    endpoints: {
+      auth: {
+        'POST /api/auth/register': 'Registrar nuevo usuario',
+        'POST /api/auth/login': 'Iniciar sesión',
+        'GET /api/auth/perfil': 'Obtener perfil de usuario'
+      },
+      clientes: {
+        'GET /api/clientes': 'Listar todos los clientes',
+        'GET /api/clientes/:id': 'Obtener cliente por ID',
+        'POST /api/clientes': 'Crear nuevo cliente',
+        'PUT /api/clientes/:id': 'Actualizar cliente',
+        'DELETE /api/clientes/:id': 'Eliminar cliente'
+      },
+      tecnicos: {
+        'GET /api/tecnicos': 'Listar todos los técnicos',
+        'GET /api/tecnicos/:id': 'Obtener técnico por ID',
+        'POST /api/tecnicos': 'Crear nuevo técnico',
+        'PUT /api/tecnicos/:id': 'Actualizar técnico',
+        'DELETE /api/tecnicos/:id': 'Eliminar técnico'
+      },
+      tickets: {
+        'GET /api/tickets': 'Listar todos los tickets',
+        'GET /api/tickets/:id': 'Obtener ticket por ID',
+        'POST /api/tickets': 'Crear nuevo ticket',
+        'PUT /api/tickets/:id': 'Actualizar ticket',
+        'DELETE /api/tickets/:id': 'Eliminar ticket',
+        'PUT /api/tickets/:id/estado': 'Cambiar estado del ticket'
+      }
+    },
+    database: {
+      connection: process.env.DB_ENV === 'atlas' ? 'MongoDB Atlas' : 'MongoDB Local',
+      environment: process.env.NODE_ENV || 'development'
+    }
   });
 });
 
