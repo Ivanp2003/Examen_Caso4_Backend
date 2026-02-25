@@ -25,6 +25,7 @@ Sistema desarrollado con Node.js y Express para gestionar tickets de soporte té
 ```
 POST /api/auth/login    - Iniciar sesión
 POST /api/auth/registro - Registro de usuarios
+GET  /api/auth/perfil  - Obtener perfil de usuario
 ```
 
 ### Clientes (requiere autenticación)
@@ -52,6 +53,7 @@ GET    /api/tickets/{id}   - Buscar por ID
 POST   /api/tickets        - Crear nuevo
 PUT    /api/tickets/{id}   - Actualizar
 DELETE /api/tickets/{id}   - Eliminar
+PUT    /api/tickets/{id}/estado - Cambiar estado del ticket
 ```
 
 ## ⚙️ Configuración e Instalación
@@ -74,11 +76,25 @@ npm install
 
 3. Crear archivo `.env` en la raíz del proyecto:
 ```env
+# Configuración del Servidor
 PORT=5000
-MONGODB_URI=mongodb://localhost:27017/gestion_tickets_db
-JWT_SECRET=your_jwt_secret_key_here
-JWT_EXPIRE=7d
 NODE_ENV=development
+
+# Base de Datos MongoDB
+# Para desarrollo local
+MONGODB_LOCAL=mongodb://localhost:27017/gestion_tickets_db
+# Para producción/Atlas
+MONGODB_ATLAS=mongodb+srv://kogamaandres_db_user:1234@electroshop.q0k2ovr.mongodb.net/tickets?appName=electroshop
+# Seleccionar cual conexión usar (local/atlas)
+DB_ENV=local
+
+# Configuración JWT
+JWT_SECRET=your_super_secret_jwt_key_here_change_this_in_production
+JWT_EXPIRE=7d
+
+# Opcional: Configuración adicional
+# CORS_ORIGIN=http://localhost:3000
+# BCRYPT_ROUNDS=12
 ```
 
 ### Ejecución
@@ -92,15 +108,33 @@ npm start
 
 El servidor iniciará en `http://localhost:5000`
 
-## 🔐 Usuario de Prueba
+## 🌐 **Aplicación en Producción**
+
+### **Frontend Producción**
+- **URL**: https://examen-caso4-frontend.onrender.com
+- **Estado**: ✅ Desplegado y funcionando
+
+### **Backend Producción**
+- **URL**: https://examen-caso4-backend.onrender.com/api
+- **Estado**: ✅ Desplegado y funcionando
+
+## 🔐 **Credenciales de Acceso**
+
+### **Usuario Administrador (Producción)**
+```bash
+Email: admin@test.com
+Password: admin123
+```
+
+### **Usuario de Prueba (Desarrollo)**
 Para crear un usuario de prueba, puedes usar el endpoint de registro:
 ```bash
 POST /api/auth/registro
 {
   "nombre": "Admin",
-  "email": "admin@sistema.com",
-  "password": "admin123",
-  "rol": "admin"
+  "apellido": "Test",
+  "email": "admin@test.com",
+  "password": "admin123"
 }
 ```
 
@@ -108,7 +142,7 @@ Luego inicia sesión con:
 ```bash
 POST /api/auth/login
 {
-  "email": "admin@sistema.com",
+  "email": "admin@test.com",
   "password": "admin123"
 }
 ```
@@ -145,13 +179,21 @@ backend/
 
 ## 🔧 Variables de Entorno
 - `PORT`: Puerto del servidor (default: 5000)
-- `MONGODB_URI`: URL de conexión a MongoDB
+- `NODE_ENV`: Entorno (development/production)
+- `DB_ENV`: Tipo de conexión (local/atlas)
+- `MONGODB_LOCAL`: URL de MongoDB local
+- `MONGODB_ATLAS`: URL de MongoDB Atlas
 - `JWT_SECRET`: Clave secreta para JWT
 - `JWT_EXPIRE`: Tiempo de expiración del token
-- `NODE_ENV`: Entorno (development/production)
+
+### **Configuración de Base de Datos**
+- **Desarrollo**: `DB_ENV=local` usa MongoDB local
+- **Producción**: `DB_ENV=atlas` usa MongoDB Atlas
 
 ## 📝 Notas
 - Este proyecto es parte de un trabajo académico
 - Todas las rutas excepto `/api/auth/login` y `/api/auth/registro` requieren autenticación
 - El token JWT debe enviarse en el header `Authorization: Bearer <token>`
 - La base de datos se creará automáticamente en el primer uso
+- El sistema soporta conexiones duales (local y Atlas) mediante variables de entorno
+- El frontend está configurado para conectar automáticamente al backend de producción
