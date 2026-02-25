@@ -17,8 +17,28 @@ const app = express();
 
 // Middlewares
 app.use(cors());
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(express.json({ limit: '10mb' }));
+app.use(express.urlencoded({ extended: true, limit: '10mb' }));
+
+// Middleware para debugging de JSON
+app.use((req, res, next) => {
+  if (req.method === 'POST' || req.method === 'PUT') {
+    console.log('📥 Request body:', req.body);
+  }
+  next();
+});
+
+// Middleware para manejar errores de JSON
+app.use((err, req, res, next) => {
+  if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+    console.error('❌ Error de JSON:', err.message);
+    return res.status(400).json({
+      mensaje: 'JSON inválido',
+      error: 'El formato del JSON es incorrecto'
+    });
+  }
+  next();
+});
 
 // Ruta de bienvenida
 app.get('/', (req, res) => {
